@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration | Chandigarh University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F6;--ink:#0F1B3D;--muted:#5B6785;--line:#D2D9E8;--card:#fff;--accent:#F5B700;--ok:#0E9F8E;--err:#C93A3F;
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1226;--ink:#EAF0FF;--muted:#9AA7C7;--line:#2A3558;--card:#141D3A;--err:#FF7B80;--ok:#3CCFBD}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.shell{display:grid;grid-template-columns:minmax(300px,430px) 1fr;min-height:100vh}
+aside{background:#0F1B3D;color:#fff;padding:48px 36px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+aside p{margin:0;color:#B9C4E4;max-width:34ch}
+aside h2{font:800 1.1rem var(--head);margin:0;color:#fff}
+.id{background:#fff;color:#0F1B3D;border-radius:18px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 24px 50px rgba(0,0,0,.35);max-width:320px}
+.id .band{background:var(--accent);padding:14px 18px;font:800 .95rem var(--head);display:flex;justify-content:space-between;align-items:center}
+.id .band i{width:34px;height:8px;border-radius:8px;background:#0F1B3D;opacity:.85}
+.id .body{padding:22px 18px 16px;display:grid;gap:4px}
+.avatar{width:76px;height:76px;border-radius:50%;background:#0F1B3D;color:var(--accent);display:grid;place-items:center;font:800 1.7rem var(--head);margin-bottom:10px}
+#cardName{font:800 1.35rem/1.15 var(--head);overflow-wrap:anywhere}
+#cardCourse{color:#41507A;font-weight:500}#cardEmail{color:#41507A;font-size:.85rem;overflow-wrap:anywhere}
+.barcode{height:34px;margin:14px 18px 18px;background:repeating-linear-gradient(90deg,#0F1B3D 0 2px,#fff 2px 5px,#0F1B3D 5px 6px,#fff 6px 10px)}
+main{padding:56px 40px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:680px}
+h1{font:800 clamp(2rem,4vw,2.8rem)/1.05 var(--head);margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 32px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.full{grid-column:1/-1}
+.field label.lbl,.field .lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],input[type=password],input[type=date],select{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus-visible,select:focus-visible,button:focus-visible,.chips input:focus-visible+label,.check input:focus-visible+span::before{outline:3px solid var(--accent);outline-offset:2px}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.field.valid input,.field.valid select{border-color:var(--ok)}
+.error{display:block;min-height:1.25em;margin-top:5px;font-size:.84rem;color:var(--err);font-weight:500}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{padding:11px 20px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-weight:500}
+.chips input:checked+label{background:#0F1B3D;border-color:#0F1B3D;color:#fff}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:700 .85rem var(--body);cursor:pointer}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.meter i{height:5px;border-radius:5px;background:var(--line)}
+.meter[data-level=weak] i:nth-child(-n+1){background:var(--err)}
+.meter[data-level=fair] i:nth-child(-n+2){background:var(--accent)}
+.meter[data-level=good] i:nth-child(-n+3){background:#7BC043}
+.meter[data-level=strong] i{background:var(--ok)}
+#strengthLabel{font-size:.82rem;color:var(--muted);min-height:1.2em;display:block;margin-top:4px}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{position:absolute;opacity:0}
+.check span::before{content:"";display:inline-block;width:22px;height:22px;margin:0 12px -6px 0;border:1.5px solid var(--line);border-radius:6px;background:var(--card)}
+.check input:checked+span::before{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--ok)}
+.actions{display:flex;gap:12px;align-items:center}
+button.primary{height:52px;padding:0 30px;border:0;border-radius:12px;background:var(--accent);color:#0F1B3D;font:800 1rem var(--head);cursor:pointer;transition:transform .12s}
+button.primary:active{transform:scale(.98)}
+button.ghost{height:52px;padding:0 22px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:700 .95rem var(--body);cursor:pointer}
+#formStatus{grid-column:1/-1;font-weight:700;color:var(--err);min-height:1.4em}
+#successPanel{background:var(--card);border:1.5px solid var(--ok);border-radius:18px;padding:36px;animation:pop .4s ease}
+#successPanel h2{font:800 1.8rem var(--head);margin:0 0 8px}
+#enrollmentId{display:inline-block;margin:14px 0 22px;padding:10px 18px;border-radius:10px;background:#0F1B3D;color:var(--accent);font:800 1.4rem var(--head);letter-spacing:.04em}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;padding:32px 24px}main{padding:32px 20px}}
+@media (max-width:600px){form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div><h2>Chandigarh University</h2><p>Your student ID card builds itself as you fill in the form.</p></div>
+  <div class="id" aria-hidden="true">
+    <div class="band">Student ID <i></i></div>
+    <div class="body"><div class="avatar" id="cardInitials">?</div>
+      <div id="cardName">Your name</div><div id="cardCourse">Course not chosen</div><div id="cardEmail">you@example.com</div></div>
+    <div class="barcode"></div>
+  </div>
+</aside>
+<main><div class="wrap">
+<h1>Student registration</h1>
+<p class="lead">Fill in your details to create your student record. All fields are required.</p>
+
+<form id="regForm" novalidate>
+  <div class="field" id="f-firstName"><label class="lbl" for="firstName">First name</label><input type="text" id="firstName" name="firstName" maxlength="30" autocomplete="given-name"><span class="error" id="err-firstName" aria-live="polite"></span></div>
+  <div class="field" id="f-lastName"><label class="lbl" for="lastName">Last name</label><input type="text" id="lastName" name="lastName" maxlength="30" autocomplete="family-name"><span class="error" id="err-lastName" aria-live="polite"></span></div>
+  <div class="field full" id="f-email"><label class="lbl" for="email">Email address</label><input type="email" id="email" name="email" maxlength="80" autocomplete="email" placeholder="name@college.edu"><span class="error" id="err-email" aria-live="polite"></span></div>
+  <div class="field" id="f-phone"><label class="lbl" for="phone">Mobile number</label><input type="tel" id="phone" name="phone" maxlength="11" inputmode="numeric" placeholder="10 digits"><span class="error" id="err-phone" aria-live="polite"></span></div>
+  <div class="field" id="f-dob"><label class="lbl" for="dob">Date of birth</label><input type="date" id="dob" name="dob"><span class="error" id="err-dob" aria-live="polite"></span></div>
+  <div class="field" id="f-gender"><span class="lbl" id="genderLbl">Gender</span>
+    <div class="chips" role="radiogroup" aria-labelledby="genderLbl">
+      <input type="radio" name="gender" id="genderMale" value="Male"><label for="genderMale">Male</label>
+      <input type="radio" name="gender" id="genderFemale" value="Female"><label for="genderFemale">Female</label>
+      <input type="radio" name="gender" id="genderOther" value="Other"><label for="genderOther">Other</label>
+    </div><span class="error" id="err-gender" aria-live="polite"></span></div>
+  <div class="field" id="f-course"><label class="lbl" for="course">Course</label>
+    <select id="course" name="course"><option value="">Select a course</option><option value="CSE">B.Tech Computer Science</option><option value="BCA">BCA</option><option value="MBA">MBA</option><option value="COM">B.Com</option><option value="PHY">B.Sc Physics</option></select>
+    <span class="error" id="err-course" aria-live="polite"></span></div>
+  <div class="field" id="f-password"><label class="lbl" for="password">Password</label>
+    <div class="pw"><input type="password" id="password" name="password" maxlength="64" autocomplete="new-password"><button type="button" id="togglePassword" aria-label="Show passwords">Show</button></div>
+    <div class="meter" id="strengthMeter" data-level=""><i></i><i></i><i></i><i></i></div><span id="strengthLabel"></span>
+    <span class="error" id="err-password" aria-live="polite"></span></div>
+  <div class="field" id="f-confirmPassword"><label class="lbl" for="confirmPassword">Confirm password</label><input type="password" id="confirmPassword" name="confirmPassword" maxlength="64" autocomplete="new-password"><span class="error" id="err-confirmPassword" aria-live="polite"></span></div>
+  <div class="field full" id="f-terms"><label class="check" for="terms"><input type="checkbox" id="terms" name="terms"><span>I confirm these details are correct and accept the registration policy.</span></label><span class="error" id="err-terms" aria-live="polite"></span></div>
+  <div id="formStatus" role="status"></div>
+  <div class="actions full"><button type="submit" class="primary" id="submitBtn">Register student</button><button type="reset" class="ghost" id="resetBtn">Clear form</button></div>
+</form>
+
+<section id="successPanel" hidden>
+  <h2 id="successMessage">Registration complete</h2>
+  <p id="successDetail"></p>
+  <span id="enrollmentId"></span><br>
+  <button class="ghost" id="newRegistration" type="button">Register another student</button>
+</section>
+</div></main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const TEXT=["firstName","lastName","email","phone","dob","course","password","confirmPassword"];
+const ALL=["firstName","lastName","email","phone","dob","gender","course","password","confirmPassword","terms"];
+const KEY="registeredEmails";
+let touched={};
+const registered=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+const nameRule=(v,l)=>{v=v.trim();if(!v)return`Enter your ${l.toLowerCase()}.`;if(v.length<2)return`${l} needs at least 2 letters.`;
+  return/^[A-Za-z][A-Za-z '\-]*$/.test(v)?"":"Use letters, spaces, hyphens or apostrophes only."};
+const age=v=>{const t=new Date(),d=new Date(v);let a=t.getFullYear()-d.getFullYear();const m=t.getMonth()-d.getMonth();if(m<0||(m===0&&t.getDate()<d.getDate()))a--;return a};
+const rules={
+  firstName:v=>nameRule(v,"First name"), lastName:v=>nameRule(v,"Last name"),
+  email:v=>{v=v.trim();if(!v)return"Enter your email address.";
+    if(!/^[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(v))return"Enter a valid email, like name@college.edu.";
+    return registered().includes(v.toLowerCase())?"This email is already registered.":""},
+  phone:v=>!v?"Enter your mobile number.":/^[6-9]\d{9}$/.test(v)?"":"Enter 10 digits starting with 6, 7, 8 or 9.",
+  dob:v=>{if(!v)return"Select your date of birth.";if(new Date(v)>new Date())return"Date of birth can't be in the future.";
+    const a=age(v);return a<16?"You must be at least 16 years old.":a>100?"Enter a valid date of birth.":""},
+  gender:()=>document.querySelector("input[name=gender]:checked")?"":"Choose a gender option.",
+  course:v=>v?"":"Choose your course.",
+  password:v=>{if(!v)return"Create a password.";const m=[];if(v.length<8)m.push("8+ characters");if(!/[A-Z]/.test(v))m.push("an uppercase letter");
+    if(!/[a-z]/.test(v))m.push("a lowercase letter");if(!/\d/.test(v))m.push("a number");if(!/[^A-Za-z0-9]/.test(v))m.push("a special character");
+    return m.length?"Password needs "+m.join(", ")+".":""},
+  confirmPassword:v=>!v?"Re-enter your password.":v===$("password").value?"":"Passwords don't match.",
+  terms:()=>$("terms").checked?"":"Accept the policy to continue."
+};
+function validate(id){const v=["gender","terms"].includes(id)?null:$(id).value;const msg=rules[id](v);
+  $("err-"+id).textContent=msg;$("f-"+id).classList.toggle("invalid",!!msg);$("f-"+id).classList.toggle("valid",!msg);return!msg}
+TEXT.forEach(id=>{const el=$(id);
+  ["blur","change"].forEach(e=>el.addEventListener(e,()=>{touched[id]=true;validate(id)}));
+  el.addEventListener("input",()=>{if(touched[id])validate(id);preview()})});
+document.querySelectorAll("input[name=gender]").forEach(r=>r.addEventListener("change",()=>validate("gender")));
+$("terms").addEventListener("change",()=>validate("terms"));
+$("password").addEventListener("input",()=>{strength();if(touched.confirmPassword)validate("confirmPassword")});
+
+function strength(){const v=$("password").value;let s=0;
+  [v.length>=8,/[A-Z]/.test(v),/[a-z]/.test(v),/\d/.test(v),/[^A-Za-z0-9]/.test(v),v.length>=12].forEach(c=>s+=c?1:0);
+  const lvl=!v?"":s<=2?"weak":s===3?"fair":s===4?"good":"strong";
+  $("strengthMeter").dataset.level=lvl;$("strengthLabel").textContent=lvl?lvl[0].toUpperCase()+lvl.slice(1):""}
+function preview(){const n=($("firstName").value+" "+$("lastName").value).trim();const c=$("course");
+  $("cardName").textContent=n||"Your name";$("cardCourse").textContent=c.value?c.options[c.selectedIndex].text:"Course not chosen";
+  $("cardEmail").textContent=$("email").value.trim()||"you@example.com";
+  $("cardInitials").textContent=n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase():"?"}
+$("course").addEventListener("change",preview);
+
+$("togglePassword").addEventListener("click",()=>{const show=$("password").type==="password";
+  ["password","confirmPassword"].forEach(i=>$(i).type=show?"text":"password");
+  $("togglePassword").textContent=show?"Hide":"Show";$("togglePassword").setAttribute("aria-label",show?"Hide passwords":"Show passwords")});
+
+$("regForm").addEventListener("submit",e=>{e.preventDefault();
+  ALL.forEach(i=>touched[i]=true);const bad=ALL.filter(i=>!validate(i));
+  if(bad.length){$("formStatus").textContent=`Fix ${bad.length} field${bad.length>1?"s":""} to continue.`;
+    const f=bad[0]==="gender"?$("genderMale"):$(bad[0]);f.focus();return}
+  $("formStatus").textContent="";
+  const email=$("email").value.trim(),first=$("firstName").value.trim();
+  const list=registered();list.push(email.toLowerCase());localStorage.setItem(KEY,JSON.stringify(list));
+  const id=`SR-${new Date().getFullYear()}-${Math.floor(10000+Math.random()*90000)}`;
+  $("successMessage").textContent=`Welcome, ${first}! Registration complete.`;
+  $("successDetail").textContent=`Your details have been recorded for ${email}. Keep your enrollment number safe:`;
+  $("enrollmentId").textContent=id;$("regForm").hidden=true;$("successPanel").hidden=false;
+  });
+
+$("regForm").addEventListener("reset",()=>setTimeout(()=>{touched={};
+  ALL.forEach(i=>{$("err-"+i).textContent="";$("f-"+i).classList.remove("invalid","valid")});
+  $("formStatus").textContent="";strength();preview();
+  $("password").type=$("confirmPassword").type="password";$("togglePassword").textContent="Show"},0));
+$("newRegistration").addEventListener("click",()=>{$("regForm").reset();$("successPanel").hidden=true;$("regForm").hidden=false;$("firstName").focus()});
+</script>
+</body>
+</html>
